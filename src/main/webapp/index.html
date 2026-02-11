@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Payroll System</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        :root { 
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #94a3b8;
+            --gray-light: #e2e8f0;
+            --danger: #ef4444;
+            --border-radius: 16px;
+            --transition: all 0.3s ease;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f0f4ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .login-container {
+            display: flex;
+            width: 100%;
+            max-width: 900px;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            min-height: 500px;
+        }
+        
+        /* Left Side */
+        .login-brand {
+            flex: 1;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .logo-text h1 { font-size: 2rem; margin-bottom: 10px; }
+        .logo-text p { font-size: 1rem; opacity: 0.8; font-weight: 300; }
+        
+        .brand-features { margin-top: 40px; }
+        .feature { margin-bottom: 25px; }
+        .feature h3 { font-size: 1.1rem; margin-bottom: 5px; }
+        .feature p { font-size: 0.9rem; opacity: 0.8; font-weight: 300; }
+        
+        /* Right Side */
+        .login-form-container {
+            flex: 1;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .form-header h2 { font-size: 1.8rem; color: var(--dark); margin-bottom: 10px; }
+        .form-header p { color: var(--gray); margin-bottom: 30px; }
+        
+        .form-group { margin-bottom: 20px; }
+        .form-label { display: block; margin-bottom: 8px; font-weight: 500; color: var(--dark); }
+        
+        .form-input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid var(--gray-light);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: var(--light);
+            font-family: inherit;
+        }
+
+        /* Styled Dropdown */
+        select.form-input {
+            cursor: pointer;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            background-size: 18px;
+            padding-right: 40px;
+            appearance: none;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background-color: white;
+        }
+        
+        .error-message {
+            background: #fee2e2;
+            color: var(--danger);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+            font-size: 0.9rem;
+            border-left: 4px solid var(--danger);
+        }
+        
+        .login-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            transition: var(--transition);
+        }
+        
+        .login-btn:hover { background: var(--primary-dark); }
+
+        @media (max-width: 768px) {
+            .login-container { flex-direction: column; }
+            .login-brand { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-brand">
+            <div class="logo-text">
+                <h1>Payroll Portal</h1>
+                <p>Enterprise Management</p>
+            </div>
+            <div class="brand-features">
+                <div class="feature">
+                    <h3>Secure Access</h3>
+                    <p>Role-based authentication</p>
+                </div>
+                <div class="feature">
+                    <h3>Fast Processing</h3>
+                    <p>Real-time calculation</p>
+                </div>
+                <div class="feature">
+                    <h3>Multi-User</h3>
+                    <p>Admin and employee portals</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="login-form-container">
+            <div class="form-header">
+                <h2>Welcome Back</h2>
+                <p>Sign in to your account</p>
+            </div>
+            
+            <div class="error-message" id="error">
+                <strong>Invalid Credentials</strong>. Please try again.
+            </div>
+            
+            <form action="LoginServlet" method="post">
+                <div class="form-group">
+                    <label class="form-label">Role</label>
+                    <select name="role" class="form-input" required>
+                        <option value="" disabled selected>Select your role</option>
+                        <option value="admin">Administrator</option>
+                        <option value="employee">Employee</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Username</label>
+                    <input type="text" name="username" class="form-input" placeholder="Username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" name="password" class="form-input" placeholder="Password" required>
+                </div>
+                
+                <button type="submit" class="login-btn">Sign In</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.has('error')) {
+            document.getElementById('error').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
